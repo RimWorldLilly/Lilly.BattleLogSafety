@@ -6,11 +6,11 @@ using Verse;
 namespace Lilly.BattleLogSafety
 {
     /// <summary>
-    /// Suppresses only missing Pawn references resolved while a melee combat
-    /// log entry is the active Scribe parent. Existing references keep vanilla behavior.
+    /// Suppresses only missing Pawn references resolved while a melee or ranged
+    /// battle-log entry is the active Scribe parent. Existing references keep vanilla behavior.
     /// </summary>
     [HarmonyPatch]
-    internal static class Patch_MeleeBattleLogMissingPawnReference
+    internal static class Patch_BattleLogMissingPawnReference
     {
         private static readonly FieldInfo ObjectsByLoadId =
             AccessTools.Field(typeof(LoadedObjectDirectory), "allObjectsByLoadID");
@@ -39,7 +39,9 @@ namespace Lilly.BattleLogSafety
                 __originalMethod.GetGenericArguments()[0] != typeof(Pawn))
                 return true;
 
-            if (!(Scribe.loader?.curParent is BattleLogEntry_MeleeCombat))
+            IExposable parent = Scribe.loader?.curParent;
+            if (!(parent is BattleLogEntry_MeleeCombat) &&
+                !(parent is BattleLogEntry_RangedFire))
                 return true;
 
             if (string.IsNullOrEmpty(loadID) || loadID == "null")
