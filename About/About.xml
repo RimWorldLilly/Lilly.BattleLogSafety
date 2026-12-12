@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Lilly Battle Log Safety</name>
+  <author>Lilly</author>
+  <modVersion>0.1.1</modVersion>
+  <packageId>Lilly.BattleLogSafety</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>
+Safely ignores unresolved Pawn references in melee battle-log entries during save loading.
+Optionally disables new battle-log recording.
+  </description>
+</ModMetaData>
