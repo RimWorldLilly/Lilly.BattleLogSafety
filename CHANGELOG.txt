@@ -1,3 +1,8 @@
+0.1.4
+- 개별 전투로그 유형을 나열하는 방식에서 BattleLogEntry_* 런타임 유형을 자동 판별하는 방식으로 변경.
+- RimWorld 1.7 참조 소스에서 확인한 BattleLogEntry 클래스 9종을 문서화.
+- 다른 모드가 추가한 BattleLogEntry_* 클래스도 자동 처리.
+
 0.1.3
 - 원거리 충격 전투 기록(BattleLogEntry_RangedImpact)의 누락된 Pawn 참조도 무시하도록 확장.
 - 설정 설명 및 README 갱신.
