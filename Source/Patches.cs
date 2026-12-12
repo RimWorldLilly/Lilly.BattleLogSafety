@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Reflection;
 using HarmonyLib;
@@ -6,8 +7,8 @@ using Verse;
 namespace Lilly.BattleLogSafety
 {
     /// <summary>
-    /// Suppresses only missing Pawn references resolved while a battle-log entry
-    /// is the active Scribe parent. Existing references keep vanilla behavior.
+    /// Suppresses only missing Pawn references resolved while a BattleLogEntry_*
+    /// class is the active Scribe parent. Existing references keep vanilla behavior.
     /// </summary>
     [HarmonyPatch]
     internal static class Patch_BattleLogMissingPawnReference
@@ -40,9 +41,8 @@ namespace Lilly.BattleLogSafety
                 return true;
 
             IExposable parent = Scribe.loader?.curParent;
-            if (!(parent is BattleLogEntry_MeleeCombat) &&
-                !(parent is BattleLogEntry_RangedFire) &&
-                !(parent is BattleLogEntry_RangedImpact))
+            if (parent == null ||
+                !parent.GetType().Name.StartsWith("BattleLogEntry_", StringComparison.Ordinal))
                 return true;
 
             if (string.IsNullOrEmpty(loadID) || loadID == "null")
