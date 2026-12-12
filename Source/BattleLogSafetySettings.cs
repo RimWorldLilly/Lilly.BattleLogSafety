@@ -23,9 +23,9 @@ namespace Lilly.BattleLogSafety
             listing.Begin(inRect);
 
             listing.CheckboxLabeled(
-                "Ignore unresolved Pawn references in melee battle logs",
+                "Ignore unresolved Pawn references in battle logs (melee/ranged)",
                 ref ignoreMissingMeleePawnReferences,
-                "Missing Pawn references belonging to BattleLogEntry_MeleeCombat are treated as null during cross-reference resolution. Other references are untouched.");
+                "Missing Pawn references belonging to melee and ranged battle-log entries are treated as null during cross-reference resolution. Other references are untouched.");
 
             listing.Gap(8f);
 
