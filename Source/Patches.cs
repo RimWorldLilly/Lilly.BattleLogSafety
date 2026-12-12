@@ -6,8 +6,8 @@ using Verse;
 namespace Lilly.BattleLogSafety
 {
     /// <summary>
-    /// Suppresses only missing Pawn references resolved while a melee or ranged
-    /// battle-log entry is the active Scribe parent. Existing references keep vanilla behavior.
+    /// Suppresses only missing Pawn references resolved while a battle-log entry
+    /// is the active Scribe parent. Existing references keep vanilla behavior.
     /// </summary>
     [HarmonyPatch]
     internal static class Patch_BattleLogMissingPawnReference
@@ -41,7 +41,8 @@ namespace Lilly.BattleLogSafety
 
             IExposable parent = Scribe.loader?.curParent;
             if (!(parent is BattleLogEntry_MeleeCombat) &&
-                !(parent is BattleLogEntry_RangedFire))
+                !(parent is BattleLogEntry_RangedFire) &&
+                !(parent is BattleLogEntry_RangedImpact))
                 return true;
 
             if (string.IsNullOrEmpty(loadID) || loadID == "null")
@@ -70,7 +71,7 @@ namespace Lilly.BattleLogSafety
                     return true;
             }
 
-            // This one Pawn reference is genuinely missing. Treat it as null
+            // This Pawn reference is genuinely missing. Treat it as null
             // without emitting the vanilla unresolved-reference warning.
             __result = null;
             return false;
