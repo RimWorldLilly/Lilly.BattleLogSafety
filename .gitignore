@@ -1,1 +1,4 @@
-/Source/obj
+/Source/obj/
+/Source/bin/
+/Assemblies/*
+!/Assemblies/.gitkeep
