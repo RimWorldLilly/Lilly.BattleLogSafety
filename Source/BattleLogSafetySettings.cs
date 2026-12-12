@@ -10,6 +10,7 @@ namespace Lilly.BattleLogSafety
 
         public override void ExposeData()
         {
+            // Keep the original setting key so existing mod settings remain compatible.
             Scribe_Values.Look(ref ignoreMissingMeleePawnReferences,
                 "ignoreMissingMeleePawnReferences", true);
             Scribe_Values.Look(ref disableBattleLogRecording,
@@ -23,9 +24,9 @@ namespace Lilly.BattleLogSafety
             listing.Begin(inRect);
 
             listing.CheckboxLabeled(
-                "Ignore unresolved Pawn references in battle logs (melee/ranged)",
+                "Ignore unresolved Pawn references in BattleLogEntry records",
                 ref ignoreMissingMeleePawnReferences,
-                "Missing Pawn references belonging to melee, ranged-fire, and ranged-impact battle-log entries are treated as null during cross-reference resolution. Other references are untouched.");
+                "Missing Pawn references are treated as null while any BattleLogEntry_* class is being loaded. Other data references are left to vanilla.");
 
             listing.Gap(8f);
 
