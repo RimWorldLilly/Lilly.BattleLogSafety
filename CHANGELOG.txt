@@ -1,3 +1,6 @@
+v0.1.22
+- [문서] About.xml의 modVersion을 누적 커밋 수 규칙에 맞춰 0.1.22로 갱신
+
 0.1.4
 - 개별 전투로그 유형을 나열하는 방식에서 BattleLogEntry_* 런타임 유형을 자동 판별하는 방식으로 변경.
 - RimWorld 1.7 참조 소스에서 확인한 BattleLogEntry 클래스 9종을 문서화.

@@ -2,7 +2,7 @@
 <ModMetaData>
   <name>Lilly Battle Log Safety</name>
   <author>Lilly</author>
-  <modVersion>0.1.4</modVersion>
+  <modVersion>0.1.22</modVersion>
   <packageId>Lilly.BattleLogSafety</packageId>
   <supportedVersions>
     <li>1.7</li>
