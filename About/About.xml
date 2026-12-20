@@ -2,13 +2,36 @@
 <ModMetaData>
   <name>Lilly Battle Log Safety</name>
   <author>Lilly</author>
-  <modVersion>0.1.22</modVersion>
   <packageId>Lilly.BattleLogSafety</packageId>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
-  <description>
-Safely ignores unresolved Pawn references while any BattleLogEntry_* class is being loaded.
-Optionally disables new battle-log recording.
-  </description>
+  <url>https://github.com/RimWorldLilly/Lilly.BattleLogSafety</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+  </modDependencies>
+  <description>RimWorld 1.7에서 전투 로그를 불러올 때 이미 사라진 Pawn 참조 때문에 발생하는 누락 참조 경고를 제한적으로 처리하는 Harmony 패치입니다. 추가로 새 전투 로그 기록을 중지하는 선택 옵션을 제공합니다.
+
+[주요 기능]
+• 전투 로그의 누락 Pawn 참조 처리: Scribe가 BattleLogEntry_ 계열 객체를 읽는 중에만 Pawn 참조를 검사합니다. 해당 loadID와 Thing ID 모두에서 실제 Pawn을 찾을 수 없을 때 해당 참조를 null로 처리하고 바닐라의 누락 참조 경고를 생략합니다.
+• 기존 참조 보존: 참조 대상이 존재하면 바닐라 로딩·참조 해석을 그대로 사용합니다. 전투 로그가 아닌 데이터의 Pawn 참조에는 개입하지 않습니다.
+• 새로운 전투 기록 중지: 설정을 켜면 BattleLog.Add 호출을 차단해 새로운 전투 로그가 추가되지 않도록 합니다. 기존 세이브의 전투 기록을 삭제하지 않습니다.
+
+[설정 및 주의]
+• 누락된 전투 로그 Pawn 참조 무시는 기본적으로 켜져 있습니다.
+• 새 전투 로그 기록 중지는 기본적으로 꺼져 있습니다.
+• 누락 참조를 null로 처리하므로 일부 오래된 전투 기록에서 Pawn 이름이나 대상 정보가 표시되지 않을 수 있습니다.
+• 이 모드는 사라진 Pawn을 복원하거나 전투 기록 전체를 재구성하지 않습니다.
+• Harmony가 필요합니다.
+
+English
+A targeted RimWorld 1.7 Harmony patch for missing Pawn references encountered while loading battle-log entries.
+
+[Features]
+• While Scribe is loading a BattleLogEntry_* object, checks whether a Pawn reference can be resolved by load ID or legacy Thing ID. Only genuinely missing references are replaced with null, and the corresponding vanilla unresolved-reference warning is skipped.
+• Existing references retain the vanilla resolution path. Pawn references in data outside BattleLogEntry_* objects are not intercepted.
+• An optional setting blocks BattleLog.Add to prevent new battle-log entries from being recorded. Existing saved battle history is not deleted by this setting.
+
+Ignoring missing battle-log Pawn references is enabled by default; disabling new battle-log recording is off by default. Missing references may leave some old entries without a pawn name or target detail. This mod does not recreate missing pawns or reconstruct battle history. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Lilly.BattleLogSafety#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.23</modVersion>
 </ModMetaData>
