@@ -4,6 +4,7 @@
   <author>Lilly</author>
   <packageId>Lilly.BattleLogSafety</packageId>
   <url>https://github.com/RimWorldLilly/Lilly.BattleLogSafety</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -33,5 +34,5 @@ A targeted RimWorld 1.7 Harmony patch for missing Pawn references encountered wh
 Ignoring missing battle-log Pawn references is enabled by default; disabling new battle-log recording is off by default. Missing references may leave some old entries without a pawn name or target detail. This mod does not recreate missing pawns or reconstruct battle history. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly.BattleLogSafety#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.23</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.24</modVersion>
 </ModMetaData>

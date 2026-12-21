@@ -1,3 +1,6 @@
+v0.1.24
+- Update
+
 v0.1.23
 - [문서] About.xml 설명을 BattleLogEntry 누락 Pawn 참조의 제한적 복구 범위, 기본 설정 및 새 기록 차단 옵션으로 상세화
 
