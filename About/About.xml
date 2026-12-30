@@ -9,6 +9,9 @@
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
   <description>RimWorld 1.7에서 전투 로그를 불러올 때 이미 사라진 Pawn 참조 때문에 발생하는 누락 참조 경고를 제한적으로 처리하는 Harmony 패치입니다. 추가로 새 전투 로그 기록을 중지하는 선택 옵션을 제공합니다.
 
 [주요 기능]
@@ -44,5 +47,5 @@ License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Lilly.BattleLogSafety/blob/main/LICENSE
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly.BattleLogSafety#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.1.25</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.1.26</modVersion>
 </ModMetaData>
