@@ -48,14 +48,20 @@ namespace Lilly.BattleLogSafety
             if (string.IsNullOrEmpty(loadID) || loadID == "null")
                 return true;
 
+            if (ObjectsByLoadId == null || ThingsByThingId == null)
+                return true;
+
             // Keep the vanilla resolver for references that exist by load ID.
             IDictionary byLoadId = ObjectsByLoadId?.GetValue(__instance) as IDictionary;
-            if (byLoadId != null && byLoadId.Contains(loadID))
+            if (byLoadId == null)
+                return true;
+            if (byLoadId.Contains(loadID))
                 return true;
 
             // Keep vanilla's legacy Thing-ID fallback as well.
             IDictionary byThingId = ThingsByThingId?.GetValue(__instance) as IDictionary;
-            if (byThingId != null)
+            if (byThingId == null)
+                return true;
             {
                 int thingId;
                 try
