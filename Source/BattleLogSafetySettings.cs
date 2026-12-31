@@ -36,7 +36,6 @@ namespace Lilly.BattleLogSafety
                 "Prevents BattleLog.Add from adding new entries. Existing battle history is not deleted.");
 
             listing.End();
-            Write();
         }
     }
 }
